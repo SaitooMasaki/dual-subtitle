@@ -1,6 +1,6 @@
 // DualSubtitle popup.js
 
-const CHECKOUT_URL = 'https://saitoomasaki.lemonsqueezy.com/checkout/buy/68d57086-5274-41cf-81de-547082ba6d00';
+const CHECKOUT_URL = 'https://saitoomasaki.lemonsqueezy.com/checkout/buy/dfbb4bb8-940d-4462-9c7b-a65d6034cfaa';
 
 // ===== Init =====
 
