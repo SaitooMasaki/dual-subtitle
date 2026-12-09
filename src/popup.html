@@ -138,6 +138,12 @@
       padding: 8px 10px;
     }
     .key-saved-label { font-size: 12px; font-weight: 600; color: #383; }
+    .key-saved-row.inactive { background: #fff8e6; border-color: #e0b84c; }
+    .key-saved-row.inactive .key-saved-label { color: #8a6100; }
+    .key-masked { display: block; font-family: monospace; font-size: 10px; color: #777; font-weight: 400; margin-top: 2px; }
+    .license-notice { font-size: 11px; color: #8a6100; margin-top: 6px; line-height: 1.5; }
+    .manage-link { display: inline-block; font-size: 11px; color: #555; margin-top: 8px; }
+    .manage-link:hover { color: #e00; }
     .btn-change {
       background: none; border: 1px solid #ccc; border-radius: 5px;
       padding: 3px 8px; font-size: 11px; color: #666; cursor: pointer;
@@ -162,7 +168,7 @@
       <div class="popup-title">🎬 DualSubtitle</div>
       <div class="popup-tagline">Real-time YouTube subtitle translator</div>
     </div>
-    <span class="version">v0.2.0</span>
+    <span class="version" id="version"></span>
   </div>
 
   <!-- ON/OFF toggle -->
@@ -215,21 +221,27 @@
       <div class="section-title">License Key</div>
 
       <div id="key-saved-row" class="key-saved-row hidden">
-        <span class="key-saved-label">✅ Pro Active</span>
+        <span class="key-saved-label"><span id="key-saved-text">✅ Pro Active</span><span id="key-masked" class="key-masked"></span></span>
         <button id="btn-deactivate" class="btn-change">Remove</button>
       </div>
+      <p id="license-notice" class="license-notice hidden"></p>
 
       <div id="key-input-row">
         <div class="input-row">
-          <input type="text" id="license-input" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX" autocomplete="off" />
+          <input type="text" id="license-input" placeholder="DSUB-XXXX-XXXX-XXXX-XXXX" autocomplete="off" />
           <button id="btn-activate" class="btn-sm">Activate</button>
         </div>
-        <p class="license-help">After purchase, your key is sent by email.</p>
-        <p id="license-status" class="status-msg"></p>
+        <p class="license-help">After checkout, your key is shown on screen and emailed to you.</p>
       </div>
+      <p id="license-status" class="status-msg"></p>
+      <a id="manage-link" class="manage-link hidden" href="#" target="_blank" rel="noopener">Manage subscription (cancel / payment method / invoices) ↗</a>
     </div>
   </div>
 
+  <script src="logger.js"></script>
+  <script src="licensing/license-client.classic.js"></script>
+  <script src="licensing/license-config.js"></script>
+  <script src="licensing/license.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

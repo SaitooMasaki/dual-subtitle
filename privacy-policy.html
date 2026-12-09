@@ -8,14 +8,18 @@
     body { max-width: 680px; margin: 40px auto; font-family: sans-serif; line-height: 1.7; color: #222; padding: 0 16px; }
     h1 { font-size: 24px; }
     h2 { font-size: 16px; margin-top: 32px; }
+    h3 { font-size: 14px; margin-top: 20px; }
   </style>
 </head>
 <body>
   <h1>Privacy Policy – DualSubtitle</h1>
-  <p><em>Last updated: 2026-05-20</em></p>
+  <p><em>Last updated: 2026-12-09</em></p>
 
-  <h2>What data we collect</h2>
-  <p>DualSubtitle does <strong>not</strong> collect, store, or transmit any personally identifiable information.</p>
+  <h2>Summary</h2>
+  <p>
+    DualSubtitle does not collect your browsing history or the subtitles you watch, and uses no analytics or tracking.
+    If you buy Pro, payment is processed by Stripe, and our license server stores only what is needed to issue and check your license key.
+  </p>
 
   <h2>Subtitle text and translation</h2>
   <p>
@@ -25,20 +29,55 @@
     We do not receive, log, or store the content of any subtitle.
   </p>
 
-  <h2>Extension settings</h2>
+  <h2>Data stored in your browser</h2>
   <p>
-    Your ON/OFF preference is saved using
-    <a href="https://developer.chrome.com/docs/extensions/reference/storage/">Chrome's built-in storage API</a>
-    and may sync across your signed-in Chrome devices.
-    No other data is stored.
+    The following is saved using
+    <a href="https://developer.chrome.com/docs/extensions/reference/storage/">Chrome's built-in storage API</a>:
+  </p>
+  <ul>
+    <li><strong>Settings</strong> — your ON/OFF preference and translation language. These may sync across your signed-in Chrome devices.</li>
+    <li><strong>Pro license</strong> (only if you activate Pro) — your license key, a random installation ID, and the result of the last license check (whether Pro is active and when it was checked). These stay on this device.</li>
+  </ul>
+
+  <h2>Pro purchases (Stripe)</h2>
+  <p>
+    DualSubtitle Pro is sold through <a href="https://stripe.com">Stripe</a> on a checkout page hosted by Stripe.
+    Stripe collects and processes your payment details and email address; we never see or store your card details.
+    You can cancel your subscription, update your payment method and download invoices from the Stripe customer portal
+    (the "Manage subscription" link in the DualSubtitle popup). Please refer to
+    <a href="https://stripe.com/privacy">Stripe's Privacy Policy</a> for details.
   </p>
 
-  <h2>Third-party services</h2>
+  <h3>DualSubtitle license server</h3>
+  <p>After checkout, our license server (hosted on Cloudflare Workers) issues your license key. It stores:</p>
+  <ul>
+    <li>Your license key, its status (active / inactive) and the product it belongs to.</li>
+    <li>The email address you used at checkout and the Stripe customer and subscription IDs, so we can link your key to your subscription and help you if you lose your key.</li>
+    <li>For each browser where you activate the key: a random installation ID, used to enforce the limit of 3 browsers per key.</li>
+  </ul>
   <p>
-    Translation is performed by Google Translate. Please review
-    <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>
-    for details on how Google handles translation requests.
+    When you activate Pro, and about once a day afterwards, DualSubtitle sends your license key and installation ID to
+    the license server to check that your subscription is still active. No subtitle text or browsing data is ever sent to it.
+    If you previously bought Pro through Lemon Squeezy, your existing license key is moved to the same server automatically
+    (during the transition period the server may confirm the key with Lemon Squeezy), so you do not have to re-enter it.
+    License records are kept while your license exists and for as long as needed for accounting and tax obligations.
   </p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>storage</strong> — to save your settings and Pro license.</li>
+    <li><strong>tabs</strong> — to apply popup changes (ON/OFF, language) to the YouTube tab you are watching.</li>
+    <li><strong>alarms</strong> — to re-check your Pro license about once a day.</li>
+    <li><strong>youtube.com</strong> — to read subtitles and show the translation on YouTube video pages.</li>
+    <li><strong>translate.googleapis.com</strong> — to request translations from Google Translate.</li>
+  </ul>
+
+  <h2>Third-party services</h2>
+  <ul>
+    <li>Google Translate — <a href="https://policies.google.com/privacy">Google's Privacy Policy</a></li>
+    <li>Stripe (Pro payments) — <a href="https://stripe.com/privacy">Stripe's Privacy Policy</a></li>
+    <li>Cloudflare (hosting of the license server) — <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a></li>
+  </ul>
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the updated version will be published at this URL.</p>

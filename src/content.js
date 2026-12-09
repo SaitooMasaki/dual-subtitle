@@ -89,7 +89,27 @@
 
   // ---- 翻訳（content scriptから直接fetch） ----
 
+  // 実際に翻訳する言語。Pro でなければ常に日本語（無料プラン）
   let targetLang = 'ja';
+  let selectedLang = 'ja'; // ユーザーが選んだ言語（Pro のときだけ使う）
+  let isPro = false;
+
+  // Pro 判定は保存済みのライセンス状態から計算する（通信しない。検証は Service Worker が行う）
+  function computeIsPro(licenseState) {
+    try {
+      return Boolean(globalThis.LicenseClient && LicenseClient.computeStatus(licenseState || null).isPro);
+    } catch {
+      return false;
+    }
+  }
+
+  function updateEffectiveLang() {
+    const next = isPro ? selectedLang : 'ja';
+    if (next === targetLang) return;
+    targetLang = next;
+    translationCache.clear();
+    lastText = '';
+  }
 
   // { translation, detectedLang } を返す
   async function translate(text) {
@@ -243,17 +263,33 @@
       }
     }
     if (msg.type === 'SET_TARGET_LANG') {
-      targetLang = msg.targetLang || 'ja';
-      translationCache.clear();
-      lastText = '';
+      selectedLang = msg.targetLang || 'ja';
+      updateEffectiveLang();
+    }
+  });
+
+  // ライセンス状態・言語設定の変更（解約で Free に戻った場合など）を反映する
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.license_v2) {
+      isPro = computeIsPro(changes.license_v2.newValue);
+      updateEffectiveLang();
+    }
+    if (area === 'sync' && changes.targetLang) {
+      selectedLang = changes.targetLang.newValue || 'ja';
+      updateEffectiveLang();
     }
   });
 
   // ---- 初期化 ----
 
-  chrome.storage.sync.get(['enabled', 'targetLang'], result => {
-    enabled    = result.enabled !== false;
-    targetLang = result.targetLang || 'ja';
+  Promise.all([
+    chrome.storage.sync.get(['enabled', 'targetLang']),
+    chrome.storage.local.get('license_v2'),
+  ]).catch(() => [{}, {}]).then(([syncData, localData]) => {
+    enabled      = syncData.enabled !== false;
+    selectedLang = syncData.targetLang || 'ja';
+    isPro        = computeIsPro(localData.license_v2);
+    targetLang   = isPro ? selectedLang : 'ja';
     setup();
     startPositionLoop();
   });
