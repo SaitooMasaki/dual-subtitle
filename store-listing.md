@@ -21,7 +21,7 @@ DualSubtitle instantly shows a Japanese translation beneath YouTube's English su
 - Works in fullscreen mode
 - No account or sign-up, no analytics or tracking
 
-**DualSubtitle Pro (monthly subscription)**
+**DualSubtitle Pro — $2.99/month**
 - Translate into 12 languages: Japanese, English, Chinese (Simplified), Korean, Spanish, French, German, Portuguese, Russian, Vietnamese, Indonesian, Thai
 - Get Pro from the "Upgrade to Pro" button in the popup. After checkout (secure payment by Stripe), your license key is shown on screen and emailed to you — paste it into the popup under "License Key" and click "Activate".
 - Use one key in up to 3 browsers. Cancel anytime from "Manage subscription" in the popup.
