@@ -63,7 +63,7 @@ if (!fs.existsSync(outFile)) fail('ZIP ファイルが生成されませんで�
 const list = execFileSync('tar', ['-t', '-f', outName], { cwd: ROOT, encoding: 'utf8' })
   .split(/\r?\n/).map((f) => f.trim()).filter(Boolean);
 const files = list.filter((f) => !f.endsWith('/'));
-if (files.some((f) => f.includes('\'))) fail('ZIP 内のパス区切りに「\」が含まれています。');
+if (files.some((f) => f.includes(String.fromCharCode(92)))) fail('ZIP 内のパス区切りにバックスラッシュが含まれています。');
 if (!files.includes('manifest.json')) fail('ZIP のルートに manifest.json がありません。');
 
 const size = (fs.statSync(outFile).size / 1024).toFixed(1);
