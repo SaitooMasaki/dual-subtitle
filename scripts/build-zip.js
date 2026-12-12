@@ -12,6 +12,8 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const INCLUDE = ['manifest.json', 'src', 'styles', 'icons'];
+// Git Bash の GNU tar は -a を無視して tar 形式で書くので、Windows 標準の bsdtar を明示して使う
+const TAR = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
 
 function fail(message) {
   process.stderr.write(`❌ ${message}\n`);
@@ -53,14 +55,20 @@ if (pkg.version !== version) fail(`package.json (${pkg.version}) と manifest.js
 if (fs.existsSync(outFile)) fs.unlinkSync(outFile);
 
 try {
-  execFileSync('tar', ['-a', '-c', '-f', outName, ...INCLUDE], { cwd: ROOT, stdio: 'inherit' });
+  execFileSync(TAR, ['-a', '-c', '-f', outName, ...INCLUDE], { cwd: ROOT, stdio: 'inherit' });
 } catch (err) {
   fail(`ZIP 生成に失敗しました: ${err.message}`);
 }
 if (!fs.existsSync(outFile)) fail('ZIP ファイルが生成されませんでした。');
+// 先頭が ZIP のシグネチャ（PK\x03\x04）であることを確認する
+const head = Buffer.alloc(4);
+const fd = fs.openSync(outFile, 'r');
+fs.readSync(fd, head, 0, 4, 0);
+fs.closeSync(fd);
+if (head.readUInt32LE(0) !== 0x04034b50) fail('生成されたファイルが ZIP 形式ではありません。');
 
 // 内容確認（パス区切りが / であること、manifest がルートにあること）
-const list = execFileSync('tar', ['-t', '-f', outName], { cwd: ROOT, encoding: 'utf8' })
+const list = execFileSync(TAR, ['-t', '-f', outName], { cwd: ROOT, encoding: 'utf8' })
   .split(/\r?\n/).map((f) => f.trim()).filter(Boolean);
 const files = list.filter((f) => !f.endsWith('/'));
 if (files.some((f) => f.includes(String.fromCharCode(92)))) fail('ZIP 内のパス区切りにバックスラッシュが含まれています。');
