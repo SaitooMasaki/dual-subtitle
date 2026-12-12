@@ -5,7 +5,7 @@
 // 通常スクリプト（Service Worker の importScripts / ページの <script>）として読み込む。
 
 (function () {
-  const LICENSE_ENV = 'sandbox';
+  const LICENSE_ENV = 'production';
 
   const ENVIRONMENTS = {
     sandbox: {
